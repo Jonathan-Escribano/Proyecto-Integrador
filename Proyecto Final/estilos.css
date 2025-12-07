@@ -1,0 +1,733 @@
+    /* ========================================================= */
+    /* =============== IMPORTAR FUENTE EXTERNA ================= */
+    /* ========================================================= */
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    /* @import → permite traer fuentes, CSS u otros archivos externos.
+    Aquí cargamos la fuente "Poppins" en varios grosores.
+    */
+
+
+
+    /* ========================================================= */
+    /* ====================== VARIABLES ========================= */
+    /* ========================================================= */
+
+    :root {
+        /* :root → nivel más alto del documento. Aquí se crean variables. */
+        --color-primary: #dc143c; /* Rojo Principal (Botones, detalles) */
+        --color-secondary: #ff4500; /* Rojo Anaranjado (Hover) */
+        --color-menu-light-red: #b01e3b; /* Rojo claro del degradado del menú */
+        --color-menu-dark: #7c152a; /* Rojo Oscuro del degradado del menú */
+        --color-text-dark: #333;
+        --color-text-light: #ffffff;
+        --color-background-light: #f8f8f8; /* Fondo gris claro de la Sección 2 */
+        --color-box-shadow: rgba(0, 0, 0, 0.1);
+    }
+
+
+
+    /* ========================================================= */
+    /* ===================== REGLAS GENERALES =================== */
+    /* ========================================================= */
+
+    * {
+        box-sizing: border-box; 
+        /* Hace que width y height incluyan padding y border.
+        Evita cálculos raros.
+        */
+
+        margin: 0; /* Quita márgenes por defecto */
+        padding: 0; /* Quita relleno por defecto */
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif; /* Fuente principal */
+        color: var(--color-text-dark); /* Color de texto global */
+        line-height: 1.6; /* Espaciado vertical para mejor lectura */
+    }
+
+    a {
+        text-decoration: none; /* Sin subrayado */
+        color: inherit; /* Hereda el color del elemento padre */
+    }
+
+    ul {
+        list-style: none; /* Quita las viñetas */
+    }
+
+
+
+    /* ========================================================= */
+    /* ==================== MENÚ SUPERIOR ======================= */
+    /* ========================================================= */
+
+    .menu {
+        height: 70px; /* Altura fija del menú */
+        width: 100%; /* Ocupa todo el ancho */
+
+        background: linear-gradient(90deg, #b01e3b 0%, #7c152a 100%);
+        /* Fondo degradado horizontal */
+
+        box-shadow: 0 2px 5px rgba(0,0,0,.2); /* Sombra inferior */
+        position: fixed; /* Se queda fijo al hacer scroll */
+        top: 0; /* Pegado arriba */
+        left: 0; /* Pegado a la izquierda */
+
+        z-index: 1000; /* Se mantiene encima de todo */
+    }
+
+    .menu_container {
+        display: flex; 
+        /* FLEXBOX → Coloca elementos en fila (hijos en horizontal). */
+
+        justify-content: space-between; 
+        /* space-between → deja espacio entre elementos y los separa a los extremos. */
+
+        align-items: center; 
+        /* Centra los elementos verticalmente en el menú */
+
+        width: 90%; /* Anchura interna */
+        max-width: 1200px; /* No crece más que esto */
+        height: 100%; /* Ocupa la altura del menú */
+        margin: 0 auto; /* Centrado horizontal */
+    }
+
+    .menu_logo {
+        font-weight: 600;
+        color: var(--color-text-light);
+        padding: 0 10px;
+        transition: color .3s; /* Efecto de transición suave */
+        height: 100%;
+        display: flex; /* Para centrar vertical */
+        align-items: center;
+    }
+
+    .menu_links {
+        display: flex; /* Enlaces en línea */
+        height: 100%;
+        transition: transform .5s ease; /* Animación para móvil */
+    }
+
+    .menu_item {
+        padding: 0 10px;
+        height: 100%;
+
+        display: flex; /* Para centrar contenido */
+        align-items: center;
+    }
+
+    .menu_link {
+        font-weight: 600;
+        color: var(--color-text-light);
+        padding: 0 10px;
+        transition: color .3s;
+        height: 100%;
+        display: flex;
+        align-items: center;
+    }
+
+    .menu_link:hover {
+        color: #ffcc00; /* Amarillo en hover */
+    }
+
+
+
+    /* ========================================================= */
+    /* ======================= SUBMENÚ ========================== */
+    /* ========================================================= */
+
+    .menu_item--show {
+        position: relative; 
+        /* Permite colocar el submenú debajo mediante absolute */
+        cursor: pointer;
+    }
+
+    .menu_nesting {
+        position: absolute; /* Posicionado respecto al padre */
+        top: 100%; /* Debajo del menú */
+        left: 0;
+
+        background-color: #7c152a;
+        width: 180px;
+        padding: 10px 0;
+
+        border-radius: 0 0 5px 5px;
+        box-shadow: 0 3px 6px var(--color-box-shadow);
+
+        transform: scale(0); 
+        /* scale(0) → oculto */
+        transform-origin: top;
+        transition: transform .3s ease;
+    }
+
+    .menu_item--show:hover .menu_nesting {
+        transform: scale(1); /* scale(1) → visible */
+    }
+
+    .menu_link--inside {
+        padding: 10px 20px;
+        font-weight: 400;
+        display: block;
+        height: auto;
+        color: var(--color-text-light);
+    }
+
+    .menu_link--inside:hover {
+        background-color: var(--color-background-light);
+    }
+
+    .menu_arrow {
+        width: 15px;
+        margin-left: 5px;
+        transition: transform .3s;
+    }
+
+    .menu_item--show:hover .menu_arrow {
+        transform: rotate(90deg);
+    }
+
+
+
+    /* ========================================================= */
+    /* ================== MENÚ PARA MÓVIL ======================= */
+    /* ========================================================= */
+
+    .menu_hamburguer {
+        display: none; /* Solo visible en móvil */
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+    }
+
+
+
+    /* ========================================================= */
+    /* ==================== SECCIÓN LOGIN ======================= */
+    /* ========================================================= */
+
+    .login-container {
+        min-height: 100vh; /* Altura mínima pantalla completa */
+        padding-top: 70px; /* Que no lo tape el menú */
+
+        display: flex; /* Coloca texto y login lado a lado */
+        align-items: center; /* Centra verticalmente */
+
+        position: relative;
+        overflow: hidden;
+
+        background: url('imagenes/fondo.png') no-repeat center center;
+        background-size: cover;
+        background-attachment: fixed; /* Efecto parallax */
+
+        color: var(--color-text-light);
+    }
+
+
+
+    /* ===================== ONDA DECORATIVA ==================== */
+
+    .login-container::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+        height: 30%;
+        background: rgb(153, 44, 76);
+
+        clip-path: ellipse(70% 100% at 50% 100%);
+        /* Crea la forma curva */
+
+        z-index: 1;
+        transform: translateY(60%);
+    }
+
+
+
+    /* ======================== TEXTO =========================== */
+
+    .promo-text {
+        width: 60%;
+        padding: 0 5%;
+        z-index: 2;
+    }
+
+    .promo-text h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: gold;
+        line-height: 1.1;
+        margin-bottom: 5px;
+        text-align: left;
+        margin-left: 0;
+        margin-top: -50px;
+    }
+
+    .promo-text h2 {
+        font-family: Segoe UI Black;
+        font-size: 2.5rem;
+        font-weight: 300;
+        color: var(--color-text-dark);
+        margin-bottom: 40px;
+        text-align: left;
+        margin-left: 100px; /* Sangría solo PC */
+    }
+
+
+
+    /* ====================== LISTAS ============================ */
+
+    .promo-listas {
+        font-family: Segoe UI Black;
+
+        display: flex; /* FLEX → listas lado a lado */
+
+        gap: 50px; /* Separación horizontal */
+
+        padding-left: 20px;
+        padding-top: 50px;
+        margin-left: 50px;
+    }
+
+    .promo-listas ul {
+        list-style-type: none;
+    }
+
+    .promo-listas li {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--color-text-dark);
+        margin-bottom: 15px;
+        position: relative;
+    }
+
+    .promo-listas li::before {
+        content: '•';
+        color: gold;
+        font-size: 2rem;
+
+        position: absolute;
+        left: -20px;
+        top: -13px;
+    }
+
+
+
+    /* ===================== CAJA LOGIN Y REGISTRO ======================= */
+
+    .form-wrapper {
+        /* Contenedor que maneja la posición de ambas cajas */
+        position: relative;
+        width: 300px;
+        z-index: 3;
+        margin: 0 0 0 15%;
+    }
+
+    .login-box {
+        /* Estilos base de la caja */
+        width: 300px;
+        background-color: var(--color-text-light);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px var(--color-box-shadow);
+        
+
+        height: auto;
+        
+        /* Posicionamiento y transición para alternar */
+        position: absolute;
+        top: 0;
+        left: 0;
+        
+        /* Ocultar por defecto */
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .login-box.active {
+        /* Mostrar la caja activa */
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .login-box h2 {
+        text-align: center;
+        color: var(--color-text-dark);
+        margin-bottom: 25px;
+        font-weight: 600;
+    }
+
+    .login-box label {
+        display: block; /* Hace que el label ocupe una línea completa */
+        font-weight: 400;
+        color: var(--color-text-dark);
+        margin-bottom: 5px;
+    }
+
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    /* Estilos para el enlace de contraseña olvidada */
+    .forgot-password {
+        display: block;
+        text-align: right;
+        color: var(--color-text-dark);
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+        transition: color .3s;
+    }
+
+    .forgot-password:hover {
+        color: var(--color-primary);
+    }
+
+    /* Estilo general para todos los botones en el formulario */
+    .login-box button {
+        margin-bottom: 10px; 
+        transition: background-color .3s;
+        width: 100%; /* Asegura que ambos botones ocupen todo el ancho */
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .login-box button[type="submit"] {
+        /* Botón principal (Entrar/Registrar) */
+        background-color: var(--color-primary);
+        color: var(--color-text-light);
+        /* Margen inferior para separarlo del botón secundario */
+        margin-bottom: 15px; 
+    }
+
+    .login-box button[type="submit"]:hover {
+        background-color: var(--color-secondary);
+    }
+
+    /* Estilo para el botón secundario (Crear Cuenta/Iniciar Sesión) */
+    .secondary-button {
+        /* Usamos el color principal, pero con menor opacidad para diferenciarlo */
+        background-color: var(--color-primary); 
+        color: var(--color-text-light);
+        opacity: 0.8;
+    }
+
+    .secondary-button:hover {
+        background-color: var(--color-secondary);
+        opacity: 1;
+    }
+
+
+
+    /* ========================================================= */
+    /* ======================= MÓVIL ============================ */
+    /* ========================================================= */
+
+    @media (max-width: 768px) {
+
+        .menu_container {
+            width: 95%;
+        }
+
+        .menu_hamburguer {
+            display: block; /* Visible ahora */
+        }
+
+        .menu_links {
+            position: fixed;
+            top: 70px;
+            right: 0;
+
+            background: linear-gradient(180deg, #b01e3b 0%, #7c152a 100%);
+            width: 300px;
+            height: calc(100% - 70px);
+
+            flex-direction: column; 
+            /* FLEX ahora vertical */
+
+            align-items: flex-start;
+
+            padding: 20px 0;
+            transform: translateX(100%); /* Oculto */
+            transition: transform .5s ease;
+
+            overflow-y: auto;
+        }
+
+        .menu_links.menu_links--show {
+            transform: translateX(0); /* Visible */
+        }
+
+        .menu_item {
+            width: 100%;
+            height: auto;
+            border-bottom: 1px solid rgba(255,255,255,.2);
+        }
+
+        .menu_link {
+            padding: 15px 20px;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .login-container {
+            flex-direction: column; /* Ahora arriba y abajo */
+            padding-top: 90px;
+        }
+
+        .promo-text {
+            width: 100%;
+            text-align: center;
+            padding: 40px 5% 20px;
+        }
+
+        .promo-text h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .promo-text h2 {
+            font-size: 1.8rem;
+            margin-left: 0;
+            text-align: center;
+        }
+
+        .promo-listas {
+            padding-top: 0;
+            justify-content: center;
+            gap: 60px;
+            margin-left: 0;
+        }
+        
+        .form-wrapper {
+            width: 90%;
+            max-width: 400px;
+            margin: 0 auto 50px;
+        }
+
+        .login-box {
+            width: 100%; /* Ocupa el 100% del form-wrapper */
+            left: 50%;
+            transform: translateX(-50%); /* Centrado absoluto */
+        }
+        
+        .login-box {
+            width: 90%;
+            max-width: 400px;
+            margin: 0 auto 50px;
+        }
+    }
+
+    /* ========================================================= */
+    /* ==================== SECCIÓN 2: INFORMACIÓN (MEJORADA) == */
+    /* ========================================================= */
+
+    .info-section {
+        padding: 0; 
+        text-align: center;
+        background-color: var(--color-background-light); /* Fondo blanco grisáceo */
+        overflow: hidden;
+    }
+
+    /* --- 1. OFERTA EDUCATIVA (TARJETAS SUPERIORES) --- */
+
+    .educational-offer {
+        display: flex; 
+        flex-wrap: wrap; 
+        width: 100%;
+        /* Quitamos el margen inferior aquí, lo ponemos en el título de abajo */
+        box-shadow: 0 4px 8px var(--color-box-shadow); 
+    }
+
+    .offer-card {
+        flex: 1 1 25%;
+        min-width: 200px; 
+        height: 150px; /* Altura un poco menor para que se vean más compactas */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: var(--color-text-light); 
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s;
+        
+        /* Degradado horizontal para la línea superior (como el menú) */
+        background: linear-gradient(90deg, #b01e3b 0%, var(--color-menu-dark) 100%);
+        
+        /* Borde sutil entre tarjetas si no hay degradado */
+        border-right: 1px solid rgba(255, 255, 255, 0.1); 
+    }
+
+    .offer-card:last-child {
+        border-right: none;
+    }
+
+    .offer-card:hover {
+        background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        transform: translateY(-2px); /* Pequeño efecto al hacer hover */
+    }
+
+    /* Estilo para las imágenes PNG (deben ser blancas o claras) */
+    .offer-icon-img {
+        width: 140px; 
+        height: 120px;
+        margin-bottom: 8px;
+        
+        opacity: 0.9;
+    }
+
+
+    /* --- 2. TÍTULO DE BENEFICIOS (CON FONDO DEGRADADO SUTIL) --- */
+
+    .benefits-header {
+        background: radial-gradient(circle at 50% 100%, rgba(220, 20, 60, 0.05) 0%, rgba(248, 248, 248, 0) 50%);
+        padding: 50px 0 30px 0;
+    }
+
+    .benefits-title {
+        color: var(--color-primary); 
+        font-size: 2.2rem;
+        font-weight: 700;
+        text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.05);
+    }
+
+
+    /* --- 3. TARJETAS DE BENEFICIOS (IMAGEN Y MARCO) --- */
+
+    .benefits-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px; /* Aumentamos el espacio entre tarjetas */
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px 70px 20px;
+    }
+
+    .benefit-card {
+        width: 160px; /* Ancho fijo para mantener la estructura de 4 columnas */
+        text-align: center;
+        position: relative;
+    }
+
+    .benefit-box {
+        /* Contenedor del icono y el número */
+        padding: 20px;
+        background-color: rgb(253, 253, 253);
+        border: 1px solid rgba(220, 20, 60, 0.3); /* Borde rojo sutil */
+        border-radius: 5px;
+        margin-bottom: 15px;
+        min-height: 120px; /* Asegura la altura de la caja */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: border-color 0.3s;
+    }
+
+    .benefit-card:hover .benefit-box {
+        border-color: var(--color-primary); /* Borde más fuerte al hacer hover */
+    }
+
+    .benefit-number {
+        width: 30px;
+        height: 30px;
+        line-height: 30px;
+        border-radius: 50%; 
+        background-color: var(--color-primary); 
+        color: var(--color-text-light);
+        font-weight: 700;
+        font-size: 0.9rem;
+        
+        /* Posicionamiento flotante en la esquina */
+        position: absolute;
+        top: 5px; 
+        right: 5px; 
+        z-index: 10;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .benefit-icon-img {
+        width: 90px; 
+        height: 90px;
+    }
+
+    .benefit-card p {
+        color: var(--color-text-dark);
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+
+    /* --- 4. ESTILOS PARA EL BOTÓN CTA --- */
+
+    .cta-container {
+        padding-bottom: 70px;
+    }
+
+    .cta-button {
+        display: inline-block;
+        padding: 15px 35px;
+        background-color: var(--color-primary); 
+        color: var(--color-text-light);
+        font-size: 1.2rem;
+        font-weight: 700;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta-button:hover {
+        background-color: var(--color-secondary);
+    }
+
+
+    /* ========================================================= */
+    /* ==================== MEDIA QUERIES FINALES ============== */
+    /* ========================================================= */
+
+    @media (max-width: 1024px) {
+        /* Secciones de 2x2 para tablets */
+        .offer-card {
+            flex: 1 1 50%; 
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Quitar borde derecho de las tarjetas pares (2 y 4) */
+        .offer-card:nth-child(2n) {
+            border-right: none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        /* ... (Tus estilos de móvil existentes para menú y login) ... */
+
+        .offer-card {
+            flex: 1 1 100%; /* Una columna en móvil */
+            border-right: none !important;
+        }
+
+        .benefits-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .benefit-card {
+            width: 100%; 
+            max-width: 300px;
+        }
+    }

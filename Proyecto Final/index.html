@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <!-- Define el tipo de caracteres para evitar simbolos raros -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ajusta la pagina a pantallas pequenas -->
+    <title>Universidad Insuco</title> <!-- Titulo que aparece en la pestana del navegador -->
+    <link rel="stylesheet" href="estilos.css"> <!-- Enlace al archivo de estilos -->
+</head>
+<body>
+
+    <nav class="menu"> <!-- Barra de navegacion principal -->
+        <section class="menu_container"> <!-- Contenedor del menu -->
+            
+            <h1 class="menu_logo">Universidad Insuco</h1> <!-- Logo o titulo del sitio -->
+
+            <ul class="menu_links"> <!-- Lista principal del menu -->
+
+                <li class="menu_item"> <!-- Elemento del menu -->
+                    <a href="#" class="menu_link">Inicio</a> <!-- Enlace a la pagina de inicio -->
+                </li>
+
+                <li class="menu_item menu_item--show"> <!-- Elemento con submenu -->
+                    <a href="#" class="menu_link"> <!-- Enlace principal del submenu -->
+                        Oferta Educativa
+                        <svg class="menu_arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"> <!-- Flecha desplegable -->
+                            <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                        </svg>
+                    </a>
+                    
+                    <ul class="menu_nesting"> <!-- Submenu desplegable -->
+                        <li class="menu_inside"> <!-- Opcion interna del submenu -->
+                            <a href="#" class="menu_link menu_link--inside">Linea</a>
+                        </li>
+                        <li class="menu_inside"> <!-- Otra opcion del submenu -->
+                            <a href="#" class="menu_link menu_link--inside">Presencial</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="menu_item"> <!-- Elemento de menu -->
+                    <a href="#" class="menu_link">Nosotros</a> <!-- Enlace a la seccion de informacion -->
+                </li>
+
+                <li class="menu_item"> <!-- Elemento de menu -->
+                    <a href="#" class="menu_link">Alumnos</a> <!-- Enlace a la seccion de alumnos -->
+                </li>
+
+                <li class="menu_item"> <!-- Elemento de menu -->
+                    <a href="#" class="menu_link">Contacto</a> <!-- Enlace a la seccion de contacto -->
+                </li>
+
+            </ul>
+            
+            <div class="menu_hamburguer"> <!-- Icono para menu en pantallas pequenas -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16"> <!-- Icono hamburguesa -->
+                    <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+                </svg>
+            </div>
+
+        </section>
+    </nav>
+
+
+<section class="login-container"> <div class="promo-text"> <h1>EL MEJOR REGALO</h1> <h2>ES TU FUTURO</h2> <div class="promo-listas"> <ul> <li>LICENCIATURA</li>
+                <li>INGENIERIAS</li>
+            </ul>
+            <ul> <li>PREPARATORIA</li>
+                <li>MAESTRIAS</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="form-wrapper">
+        
+        <div class="login-box active" id="login-form">
+            <h2>Iniciar Sesion</h2>
+            <form>
+                <label for="usuario">Usuario</label>
+                <input type="text" id="usuario" placeholder="Ingresa tu usuario">
+
+                <label for="password">Contrasena</label>
+                <input type="password" id="password" placeholder="Ingresa tu contrasena">
+
+                <a href="#" class="forgot-password">Olvidé mi contraseña</a>
+                
+                <button type="submit">Entrar</button>
+
+                <button type="button" id="show-register" class="secondary-button">Crear cuenta</button> 
+            </form>
+        </div>
+
+        <div class="login-box" id="register-form">
+            <h2>Crear Cuenta</h2>
+            <form>
+                <label for="institucional">Correo institucional</label>
+                <input type="text" id="institucional" placeholder="Ingresa tu usuario">
+                
+                <label for="telefono">Teléfono</label>
+                <input type="text" id="telefono" placeholder="Ingresa tu usuario">
+                
+                <label for="new-password">Contraseña</label>
+                <input type="password" id="new-password" placeholder="Ingresa tu contraseña">
+                
+                <label for="confirm-password">Confirmación de contraseña</label>
+                <input type="password" id="confirm-password" placeholder="Ingresa tu contraseña">
+                
+                <button type="submit">Registrar</button>
+                
+                <button type="button" id="show-login" class="secondary-button">Iniciar Sesion</button>
+            </form>
+        </div>
+
+    </div>
+
+</section>
+
+    <section class="info-section"> 
+        
+        <div class="educational-offer">
+            <div class="offer-card bachillerato">
+                <img src="imagenes/Bachillerato.png" alt="Bachillerato Icono" class="offer-icon-img">
+            </div>
+            <div class="offer-card licenciaturas">
+                <img src="imagenes/Licenciatura.jpg" alt="Licenciatura Icono" class="offer-icon-img">
+            </div>
+            <div class="offer-card ingenierias">
+                <img src="imagenes/Ingeneria.png" alt="Ingenieria Icono" class="offer-icon-img">
+            </div>
+            <div class="offer-card maestrias">
+                <img src="imagenes/Maestrias.png" alt="Maestría Icono" class="offer-icon-img">
+            </div>
+        </div>
+        
+        <div class="benefits-header">
+             <h2 class="benefits-title">¿Por qué estudiar con nosotros?</h2>
+        </div>
+       
+        <div class="benefits-container">
+            <div class="benefit-card">
+                <div class="benefit-box">
+                    <div class="benefit-number">1</div>
+                    <img src="imagenes/Examen.png" alt="Sin Examen" class="benefit-icon-img"> 
+                </div>
+                <p>Sin examen de admisión y revalidamos materias</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-box">
+                    <div class="benefit-number">2</div>
+                    <img src="imagenes/Calendario.png" alt="Día a la semana" class="benefit-icon-img">
+                </div>
+                <p>Posibilidad de estudiar solo un día a la semana</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-box">
+                    <div class="benefit-number">3</div>
+                    <img src="imagenes/Campus.png" alt="9 Campus" class="benefit-icon-img">
+                </div>
+                <p>9 CAMPUS en el área metropolitana</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-box">
+                    <div class="benefit-number">4</div>
+                    <img src="imagenes/Couch.png" alt="Coach Educativo" class="benefit-icon-img">
+                </div>
+                <p>Coach educativo durante toda la carrera</p>
+            </div>
+        </div>
+
+        <div class="cta-container">
+            <a href="https://www.insuco.edu.mx/" class="cta-button">¡SOLICITA INFORMACIÓN!</a>
+        </div>
+    </section>
+
+    <section class="catalog-section"> <!-- Seccion de catalogos -->
+        <h2>Catalogos</h2> <!-- Titulo de la seccion -->
+        <p>Aqui van los catalogos o enlaces de interes.</p> <!-- Texto descriptivo -->
+    </section>
+
+
+    <script src="js/app.js"></script> <!-- Script que controla el menu y funcionalidad -->
+</body>
+</html>
